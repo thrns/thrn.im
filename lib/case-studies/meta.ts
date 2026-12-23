@@ -1,4 +1,4 @@
-export const CASE_STUDIES = [
+const ALL_CASE_STUDIES = [
   {
     slug: 'hyr',
     title: 'Hyr: Engineering a Connected AI Recruiting Platform · Case study',
@@ -42,6 +42,8 @@ export const CASE_STUDIES = [
     canonicalPath: '/case-studies/berribot',
   },
 ] as const;
+
+export const CASE_STUDIES = ALL_CASE_STUDIES.filter(({ slug }) => !['berribot', 'hyr', 'rkgt'].includes(slug));
 
 export type CaseStudySlug = (typeof CASE_STUDIES)[number]['slug'];
 

@@ -110,7 +110,7 @@ const components = {
     CaseStudy: {
       props: z
         .object({
-          slug: z.enum(["berribot", "hyr", "pocketlink", "rkgt", "tekkscope", "thirdslate", "tracebox"]),
+          slug: z.enum(["pocketlink", "tekkscope", "thirdslate", "tracebox"]),
           summary: z.string().max(240).nullable(),
         })
         .strict(),

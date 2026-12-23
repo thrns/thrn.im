@@ -7,8 +7,8 @@ describe('retrievePortfolioContext', () => {
     expect(retrievePortfolioContext('Tell me about RepoView')).toContain('[SOURCE: project:RepoView]');
   });
 
-  test('force-includes an exact company match', () => {
-    expect(retrievePortfolioContext('Berribot')).toContain('[SOURCE: role:Berribot]');
+  test.each(['Berribot', 'Hyr', 'RKGT', 'RK&GT'])('excludes withdrawn case study sources for %s', (name) => {
+    expect(retrievePortfolioContext(name)).not.toMatch(/berribot|\bhyr\b|rk\s*(?:&|and)?\s*gt/i);
   });
 
   test('force-includes an exact technology match', () => {

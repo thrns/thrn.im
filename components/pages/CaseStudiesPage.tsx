@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { css } from '@/lib/css';
 import { CASES } from '@/lib/data';
+import { SLUGS } from '@/lib/case-studies/meta';
 import PageMain from '@/components/layout/PageMain';
 import PageHeading, { PageSection } from '@/components/common/PageHeading';
 import { DataRow, DataTable } from '@/components/common/DataTable';
@@ -14,7 +15,7 @@ export default function CaseStudiesPage() {
       <PageSection id="cases">
         <PageHeading title="Case studies" intro="Seven problems I worked on, with a write-up of each." />
         <DataTable marginTop="48px" columns={COLS} caption="Case studies" headers={HEADERS}>
-          {CASES.map(([name, , , summary, url], i) => (
+          {CASES.filter(([, , , , url]) => SLUGS.includes(url.split('/').pop() ?? '')).map(([name, , , summary, url], i) => (
             <DataRow key={name} columns={COLS} headers={HEADERS} delay={240 + i * 70}>
               <span className="p light" style={css('color:var(--muted-foreground)')}>{String(i + 1).padStart(2, '0')}</span>
               <span style={css('display:flex;flex-direction:column;align-items:flex-start;gap:4px')}>

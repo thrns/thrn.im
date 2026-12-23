@@ -1,9 +1,6 @@
 import { CASES, CASE_TIMEFRAMES, EDUCATION, PERSONAL, PROFILE, PROJECTS, PUBLICATIONS, RECRUITER_INFO, ROLES, STACK } from '@/lib/data';
 import { BIXXIE_KNOWLEDGE } from '@/lib/bixxie/knowledge';
-import { buildData as buildBerribotData } from '@/lib/case-studies/berribot';
-import { buildData as buildHyrData } from '@/lib/case-studies/hyr';
 import { buildData as buildPocketlinkData } from '@/lib/case-studies/pocketlink';
-import { buildData as buildRkgtData } from '@/lib/case-studies/rkgt';
 import { buildData as buildTekkscopeData } from '@/lib/case-studies/tekkscope';
 import { buildData as buildThirdslateData } from '@/lib/case-studies/thirdslate';
 import { buildData as buildTraceboxData } from '@/lib/case-studies/tracebox';
@@ -33,16 +30,13 @@ function formatDateRange(start: string, end: string | null): string {
 }
 
 const CASE_BUILDERS: Record<string, () => unknown> = {
-  berribot: buildBerribotData,
-  hyr: buildHyrData,
   pocketlink: buildPocketlinkData,
-  rkgt: buildRkgtData,
   tekkscope: buildTekkscopeData,
   thirdslate: buildThirdslateData,
   tracebox: buildTraceboxData,
 };
 
-const CASE_SLUGS = ['berribot', 'hyr', 'pocketlink', 'rkgt', 'tekkscope', 'thirdslate', 'tracebox'] as const;
+const CASE_SLUGS = ['pocketlink', 'tekkscope', 'thirdslate', 'tracebox'] as const;
 
 const PROFILE_SUMMARY_SOURCE: GroundingSource = {
   id: `profile-summary:${PROFILE.fullName}`,
@@ -60,9 +54,7 @@ const PROFILE_SOURCE: GroundingSource = {
     `Display name: ${PROFILE.displayName}`,
     PROFILE.tagline,
     PROFILE.studyIntro,
-    PROFILE.recentWork,
     PROFILE.thirdSlatePocketlink,
-    PROFILE.hyrAgroBot,
     PROFILE.research,
     PROFILE.researchInterest,
     PROFILE.pastInterests,
@@ -274,7 +266,7 @@ function createSources(): GroundingSource[] {
     ...caseSources,
     ...personalSources,
     ...knowledgeSources,
-  ];
+  ].filter((source) => !/berribot|\bhyr\b|rk\s*(?:&|and)?\s*gt|rkgt/i.test(JSON.stringify(source)));
 }
 
 // Declared before createSources() runs (not just before its call site) because
